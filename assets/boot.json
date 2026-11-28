@@ -1,0 +1,21 @@
+{
+    "window": {
+        "width": 800,
+        "height": 600,
+        "title": "Crunch Engine 3"
+    },
+
+    "application": {
+        "version": "0.1.0",
+        "build": "alpha",
+        "creator": "Creators Name Here",
+
+        "renderer": {
+            "backend": "opengl",
+            "api": "4.1",
+            "profile": "Core",
+            "vsync": true,
+            "depth_test": true
+        }
+    }
+}

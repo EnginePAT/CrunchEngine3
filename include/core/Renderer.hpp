@@ -1,0 +1,32 @@
+#ifndef RENDERER_HPP
+#define RENDERER_HPP
+
+#include <glad/glad.h>
+#include <glm/glm.hpp>
+#include <memory>
+#include <core/Mesh.hpp>
+#include <core/Camera.hpp>
+
+#define CRUNCH_RENDERER_TYPE_3D
+#define CRUNCH_RENDERER_TYPE_2D
+
+namespace Crunch {
+
+extern std::vector<Mesh*> queue;
+
+class Renderer {
+public:
+    virtual ~Renderer() = default;
+
+    virtual bool Init(Camera* camera) = 0;
+    virtual void Clear(glm::vec4 color) = 0;
+    virtual void Draw() = 0;
+
+    void Submit(Mesh* mesh);
+};
+
+std::unique_ptr<Renderer> CreateRenderer(Camera* camera);
+
+};
+
+#endif      // RENDERER_HPP

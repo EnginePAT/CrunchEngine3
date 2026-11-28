@@ -21,6 +21,8 @@ int main() {
     camera.Init(window_size, glm::radians(45.0f), glm::vec3(0.0f, 0.0f, 5.0f), glm::vec3(0.0f), CAMERA_TYPE_PERSPECTIVE);
 
     auto renderer = Crunch::CreateRenderer(&camera);
+    renderer->AssignShaders("assets/shaders/vertex.glsl", "assets/shaders/fragment.glsl");
+    renderer->Init(&camera);
 
     // Create 2 squares, positioned on the left and right of the screen
     // This is defined by the {.position=x} attribute. A rotation and scale can also be set in the transform

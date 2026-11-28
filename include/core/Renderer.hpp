@@ -22,6 +22,8 @@ public:
     virtual void Clear(glm::vec4 color) = 0;
     virtual void Draw() = 0;
 
+    virtual void AssignShaders(const char* vert_path, const char* frag_path) = 0;
+
     void Submit(Mesh* mesh);
 };
 

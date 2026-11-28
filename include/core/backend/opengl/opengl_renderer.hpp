@@ -10,6 +10,9 @@
 
 namespace Crunch::core::Backend {
 
+extern const char* temp_vshader;
+extern const char* temp_fshader;
+
 class OpenGL_Renderer : public Renderer {
 public:
 
@@ -17,9 +20,17 @@ public:
     void Clear(glm::vec4 color) override;
     void Draw() override;
 
+    void AssignShaders(const char* vert_path, const char* frag_path) override;
+
 private:
     unsigned int shader_program;
     Camera* camera;
+
+    std::string vertex_shader_source = temp_vshader;
+    std::string fragment_shader_source = temp_fshader;
+
+    uint32_t vertex_shader = 0;
+    uint32_t fragment_shader = 0;
 };
 
 void CreateRenderer(int type);

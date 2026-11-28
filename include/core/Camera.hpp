@@ -20,6 +20,8 @@ public:
     
     bool Init(glm::vec2 size, float fov, glm::vec3 position, glm::vec3 origin, int type);
 
+    // We need an Update function...
+
     const glm::mat4& GetView() const { return view; }
     const glm::mat4& GetProjection() const { return projection; }
 

@@ -1,11 +1,14 @@
-#include "core/Renderer.hpp"
-#include "core/backend/opengl/opengl_mesh.hpp"
+#include <core/Renderer.hpp>
+#include <core/backend/opengl/opengl_mesh.hpp>
 #include <core/backend/opengl/opengl_renderer.hpp>
+#include <core/Shader.hpp>
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+
+namespace Crunch::core::Backend {
 
 const char* temp_vshader = R"(
     #version 330 core
@@ -37,26 +40,6 @@ const char* temp_fshader = R"(
     }
 )";
 
-namespace Crunch::core::Backend {
-
-uint32_t CompileShader(GLuint type, const char* source) {
-    uint32_t shader;
-    shader = glCreateShader(type);
-    glShaderSource(shader, 1, &source, NULL);
-    glCompileShader(shader);
-
-    int  success;
-    char infoLog[512];
-    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-
-    if(!success) {
-        glGetShaderInfoLog(shader, 512, NULL, infoLog);
-        std::cout << "ERROR::SHADER::COMPILATION_FAILED\n" << infoLog << std::endl;
-    }
-
-    return shader;
-}
-
 bool OpenGL_Renderer::Init(Camera* camera) {
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
         const char* description = nullptr;
@@ -65,8 +48,8 @@ bool OpenGL_Renderer::Init(Camera* camera) {
         return false;
     }
 
-    uint32_t vertex_shader = CompileShader(GL_VERTEX_SHADER, temp_vshader);
-    uint32_t fragment_shader = CompileShader(GL_FRAGMENT_SHADER, temp_fshader);
+    vertex_shader = Shader::CompileShader(GL_VERTEX_SHADER, vertex_shader_source.c_str());
+    fragment_shader = Shader::CompileShader(GL_FRAGMENT_SHADER, fragment_shader_source.c_str());
 
     shader_program = glCreateProgram();
 
@@ -113,6 +96,11 @@ void OpenGL_Renderer::Draw() {
         glDrawElements(GL_TRIANGLES, gl_Mesh->indices.size(), GL_UNSIGNED_INT, 0);
         glBindVertexArray(0);
     }
+}
+
+void OpenGL_Renderer::AssignShaders(const char* vert_path, const char* frag_path) {
+    this->vertex_shader_source = Shader::OpenShader(vert_path);
+    this->fragment_shader_source = Shader::OpenShader(frag_path);
 }
 
 };

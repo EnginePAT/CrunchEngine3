@@ -8,9 +8,9 @@ namespace Crunch {
 
 std::vector<Mesh*> queue;
 
-std::unique_ptr<Renderer> CreateRenderer(Camera* camera) {
+std::unique_ptr<Renderer> CreateRenderer(Camera* camera, ShaderContainer* container) {
     auto renderer = std::make_unique<core::Backend::OpenGL_Renderer>();
-    renderer->Init(camera);
+    renderer->Init(camera, container);
     return renderer;
 }
 

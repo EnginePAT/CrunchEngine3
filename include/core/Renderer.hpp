@@ -6,6 +6,7 @@
 #include <memory>
 #include <core/Mesh.hpp>
 #include <core/Camera.hpp>
+#include <core/Shader.hpp>
 
 #define CRUNCH_RENDERER_TYPE_3D
 #define CRUNCH_RENDERER_TYPE_2D
@@ -18,7 +19,7 @@ class Renderer {
 public:
     virtual ~Renderer() = default;
 
-    virtual bool Init(Camera* camera) = 0;
+    virtual bool Init(Camera* camera, ShaderContainer* container) = 0;
     virtual void Clear(glm::vec4 color) = 0;
     virtual void Draw() = 0;
 
@@ -27,7 +28,7 @@ public:
     void Submit(Mesh* mesh);
 };
 
-std::unique_ptr<Renderer> CreateRenderer(Camera* camera);
+std::unique_ptr<Renderer> CreateRenderer(Camera* camera, ShaderContainer* container);
 
 };
 

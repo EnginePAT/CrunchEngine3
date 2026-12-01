@@ -16,7 +16,7 @@ extern const char* temp_fshader;
 class OpenGL_Renderer : public Renderer {
 public:
 
-    bool Init(Camera* camera) override;
+    bool Init(Camera* camera, ShaderContainer* container) override;
     void Clear(glm::vec4 color) override;
     void Draw() override;
 

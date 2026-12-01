@@ -6,6 +6,7 @@
 #include <core/Transform.hpp>
 #include <core/Material.hpp>
 #include <core/Camera.hpp>
+#include <core/Shader.hpp>
 
 int main() {
     Crunch::ApplicationContext app;
@@ -20,9 +21,11 @@ int main() {
     glm::vec2 window_size = glm::vec2(800.0f, 600.0f);
     camera.Init(window_size, glm::radians(45.0f), glm::vec3(0.0f, 0.0f, 5.0f), glm::vec3(0.0f), CAMERA_TYPE_PERSPECTIVE);
 
-    auto renderer = Crunch::CreateRenderer(&camera);
-    renderer->AssignShaders("assets/shaders/vertex.glsl", "assets/shaders/fragment.glsl");
-    renderer->Init(&camera);
+    // I know the renderer gets re-Inited, this will be fixed later...
+    auto vertex_shader = Crunch::Shader::OpenShader("assets/shaders/vertex.glsl");
+    auto fragment_shader = Crunch::Shader::OpenShader("assets/shaders/fragment.glsl");
+    Crunch::ShaderContainer shaders = { vertex_shader, fragment_shader };
+    auto renderer = Crunch::CreateRenderer(&camera, &shaders);
 
     // Create 2 squares, positioned on the left and right of the screen
     // This is defined by the {.position=x} attribute. A rotation and scale can also be set in the transform

@@ -6,6 +6,11 @@
 
 namespace Crunch {
 
+struct ShaderContainer {
+    std::string vertex_shader;
+    std::string fragment_shader;
+};
+
 class Shader {
 public:
     static uint32_t CompileShader(int type, const char* src);

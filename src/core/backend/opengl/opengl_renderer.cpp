@@ -40,13 +40,16 @@ const char* temp_fshader = R"(
     }
 )";
 
-bool OpenGL_Renderer::Init(Camera* camera) {
+bool OpenGL_Renderer::Init(Camera* camera, ShaderContainer* container) {
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
         const char* description = nullptr;
         int error_code = glfwGetError(&description);
         std::cout << "Error: Failed to initialize GLAD {Code: (" << error_code << "), Description: '" << description << "'}" << std::endl;
         return false;
     }
+
+    vertex_shader_source = container->vertex_shader;
+    fragment_shader_source = container->fragment_shader;
 
     vertex_shader = Shader::CompileShader(GL_VERTEX_SHADER, vertex_shader_source.c_str());
     fragment_shader = Shader::CompileShader(GL_FRAGMENT_SHADER, fragment_shader_source.c_str());

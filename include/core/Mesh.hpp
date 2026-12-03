@@ -21,6 +21,10 @@ public:
     std::vector<Vertex> vertices;
     std::vector<uint32_t> indices;
     Transform transform;
+
+    virtual void SetPosition(glm::vec3 position) = 0;
+    virtual void SetRotation(glm::vec3 axis, float radians) = 0;           // Will be a quaternion later...
+    virtual void SetScale(glm::vec3 scale) = 0;
 };
 
 std::unique_ptr<Mesh> CreateMesh(Shape* shape, Transform transform, Material material);

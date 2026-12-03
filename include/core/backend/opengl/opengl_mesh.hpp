@@ -11,6 +11,11 @@ namespace Crunch::core::Backend {
 
 class OpenGL_Mesh : public Mesh {
 public:
+    enum class MatrixProperties {
+        MATRIX_PROPERTY_GENERATE,
+        MATRIX_PROPERTY_REGENERATE,
+    };
+
     void CreateMesh(Transform transform, Material material);
 
     uint32_t GetVAO();
@@ -18,8 +23,14 @@ public:
     glm::mat4 GetModel();
     void SetModel(glm::mat4 model);
 
-    Transform* transform = nullptr;
-    Material* material = nullptr;
+    void SetPosition(glm::vec3 position) override;
+    void SetRotation(glm::vec3 axis, float radians) override;           // Will be a quaternion later...
+    void SetScale(glm::vec3 scale) override;
+
+    void RegenerateMatrices(MatrixProperties property);
+
+    Transform transform;
+    Material material;
 
 private:
     uint32_t VBO;

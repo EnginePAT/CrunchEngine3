@@ -42,7 +42,10 @@ int main() {
     auto mesh1 = Crunch::CreateMesh(&shape, transform1, material1);
     auto mesh2 = Crunch::CreateMesh(&triangle, transform2, material2);
 
+    mesh2->SetRotation(glm::vec3(0.f, 0.0f, 1.f), glm::radians(45.0f));
+
     // Submit the meshes to the renderer ready for drawing
+    // It only needs to be submitted once, because it internally holds a pointer to the object
     renderer->Submit(mesh1.get());
     renderer->Submit(mesh2.get());
 

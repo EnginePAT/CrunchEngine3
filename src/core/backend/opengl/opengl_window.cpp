@@ -22,8 +22,7 @@ bool OpenGL_Window::WindowShouldClose() {
     return glfwWindowShouldClose(window);
 }
 
-void OpenGL_Window::Update() {
-    glfwSwapBuffers(window);
+void OpenGL_Window::Update(float dt) {
     glfwPollEvents();
 }
 
@@ -32,6 +31,10 @@ void OpenGL_Window::Destroy() {
         glfwDestroyWindow(window);
         window = nullptr;
     }
+}
+
+void* OpenGL_Window::GetWindow() {
+    return static_cast<void*>(this->window);
 }
 
 };

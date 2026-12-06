@@ -10,8 +10,9 @@ class OpenGL_Window : public Window {
 public:
     bool Create(int width, int height, const char* title) override;
     bool WindowShouldClose() override;
-    void Update() override;
+    void Update(float dt) override;
     void Destroy() override;
+    void* GetWindow() override;
 
 private:
     GLFWwindow* window = nullptr;

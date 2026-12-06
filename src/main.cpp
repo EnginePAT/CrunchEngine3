@@ -49,17 +49,23 @@ int main() {
     renderer->Submit(mesh1.get());
     renderer->Submit(mesh2.get());
 
+    float lastTime = glfwGetTime();
     while (!window->WindowShouldClose()) {
 
-        // Poll for events, swap buffers, and clear the screen
-        // Later, swap buffers will need to go to the end of the function
-        window->Update();
-        renderer->Clear(glm::vec4(0));
+        float currentTime = glfwGetTime();
+        float dt = currentTime - lastTime;
+        lastTime = currentTime;
 
-        //
-        // Tell the renderer to draw whatever is in the queue
-        //
+        // Update polls for events, and takes in delta time (dt) as a variable for frame independant updating
+        window->Update(dt);
+
+        renderer->Clear(glm::vec4(1.0f));
+        renderer->BeginFrame();
+
+        // This is the entire draw loop
+        // Clear() -> BeginFrame() -> Draw() -> EndFrame()
         renderer->Draw();
+        renderer->EndFrame(window.get());
     }
 
     window->Destroy();

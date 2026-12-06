@@ -7,6 +7,7 @@
 #include <core/Mesh.hpp>
 #include <core/backend/opengl/opengl_mesh.hpp>
 #include <core/Camera.hpp>
+#include <core/Window.hpp>
 
 namespace Crunch::core::Backend {
 
@@ -21,6 +22,9 @@ public:
     void Draw() override;
 
     void AssignShaders(const char* vert_path, const char* frag_path) override;
+
+    void BeginFrame() override;
+    void EndFrame(Window* window) override;
 
 private:
     unsigned int shader_program;

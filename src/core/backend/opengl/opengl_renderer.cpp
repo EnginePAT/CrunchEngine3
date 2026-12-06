@@ -7,6 +7,8 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <core/Window.hpp>
+#include <GLFW/glfw3.h>
 
 namespace Crunch::core::Backend {
 
@@ -70,7 +72,7 @@ bool OpenGL_Renderer::Init(Camera* camera, ShaderContainer* container) {
 }
 
 void OpenGL_Renderer::Clear(glm::vec4 color) {
-    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    // The clear colour gets set here, but it doesn't get cleared until BeginFrame() is called
     glClearColor(color.x, color.y, color.z, color.w);
 }
 
@@ -104,6 +106,19 @@ void OpenGL_Renderer::Draw() {
 void OpenGL_Renderer::AssignShaders(const char* vert_path, const char* frag_path) {
     this->vertex_shader_source = Shader::OpenShader(vert_path);
     this->fragment_shader_source = Shader::OpenShader(frag_path);
+}
+
+void OpenGL_Renderer::BeginFrame() {
+    // Begin the frame by clearing the screen
+    // Later, other stuff will be added here, but this will do for now
+    glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+}
+
+void OpenGL_Renderer::EndFrame(Window* window) {
+    // window->GetWindow() returns a void*, which is obviously incompatible with GLFWwindow*
+    // Therefore, we need to cast it back to a GLFWwindow*, to pass it into glfwSwapBuffers() without errors
+    auto _win = static_cast<GLFWwindow*>(window->GetWindow());
+    glfwSwapBuffers(_win);
 }
 
 };

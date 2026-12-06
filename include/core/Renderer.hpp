@@ -7,6 +7,7 @@
 #include <core/Mesh.hpp>
 #include <core/Camera.hpp>
 #include <core/Shader.hpp>
+#include <core/Window.hpp>
 
 #define CRUNCH_RENDERER_TYPE_3D
 #define CRUNCH_RENDERER_TYPE_2D
@@ -26,6 +27,9 @@ public:
     virtual void AssignShaders(const char* vert_path, const char* frag_path) = 0;
 
     void Submit(Mesh* mesh);
+
+    virtual void BeginFrame() = 0;
+    virtual void EndFrame(Window* window) = 0;
 };
 
 std::unique_ptr<Renderer> CreateRenderer(Camera* camera, ShaderContainer* container);

@@ -6,6 +6,7 @@ glm = dependency('glm', required: true)
 include = include_directories('include')
 glad = include_directories('external/glad-ogl-4.1-core/include/')
 metal = include_directories('external/metal-cpp/')
+yyjson = include_directories('external/')
 
 if host_machine.system() == 'darwin'
     metal_link_args = [
@@ -27,6 +28,10 @@ ce3 = library('crunch_engine_3',
         'src/core/Mesh.cpp',
         'src/core/Shader.cpp',
         'src/core/Camera.cpp',
+
+        'src/cfs/cfs_functions.c',
+        'src/JSON_Loader.c',
+        'src/ProjectManager.cpp',
 
         'src/ui/ui_Object.cpp',
         'src/ui/ui_Renderer.cpp',
@@ -62,9 +67,10 @@ ce3 = library('crunch_engine_3',
         'src/core/backend/webgl/webgl_shader.cpp',
 
         'external/glad-ogl-4.1-core/src/glad.c',
+        'external/yyjson/yyjson.c',
     ],
     dependencies: [glfw, glm],
-    include_directories: [include, glad, metal],
+    include_directories: [include, glad, metal, yyjson],
     link_args: [metal_link_args]
 )
 
@@ -72,6 +78,6 @@ executable('crunch_application', sources: [
         'src/main.cpp',
     ],
     dependencies: [glfw, glm],
-    include_directories: [include, glad, metal],
+    include_directories: [include, glad, metal, yyjson],
     link_with: [ce3],
 )

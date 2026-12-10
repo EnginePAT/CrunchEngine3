@@ -28,6 +28,7 @@ ce3 = library('crunch_engine_3',
         'src/core/Mesh.cpp',
         'src/core/Shader.cpp',
         'src/core/Camera.cpp',
+        'src/core/File.cpp',
 
         'src/cfs/cfs_functions.c',
         'src/JSON_Loader.c',

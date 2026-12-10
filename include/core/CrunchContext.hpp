@@ -21,6 +21,7 @@ public:
     void Terminate();
 
     bool AttachRenderer(Renderer* renderer);
+    bool LoadCrunchConfiguration(const char* path);
 
     inline static BackendType backend = BackendType::OPENGL;
     void SetBackend(BackendType backend);

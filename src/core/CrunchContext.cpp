@@ -34,6 +34,11 @@ bool ApplicationContext::AttachRenderer(Renderer* renderer) {
     return true;
 }
 
+bool ApplicationContext::LoadCrunchConfiguration(const char* path) {
+    
+    return true;
+}
+
 void ApplicationContext::SetBackend(BackendType backend) {
     this->backend = backend;
 }

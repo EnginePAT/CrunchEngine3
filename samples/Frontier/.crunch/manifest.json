@@ -1,0 +1,14 @@
+{
+    "project": "Frontier",
+    "dependencies": {
+        "CrunchEngine3": "3.1"
+    },
+    "plugins": [
+        "terrain",
+        "vegetation",
+        "water"
+    ],
+    "scripts": {
+        "entry": "scripts/main.lua"
+    }
+}
